@@ -35,7 +35,7 @@
 <div id="help"><kbd>W A S D</kbd> yürü · <kbd>Shift</kbd> koş · <kbd>Esc</kbd> fareyi bırak · <kbd>T</kbd> tavan · <kbd>L</kbd> etiketler · <kbd>G</kbd> gece/gündüz · <kbd>K</kbd> kuşbakışı</div>
 <div id="start"><div class="box">
   <h1>Murat Apt. — Normal Kat</h1>
-  <p class="sub">Projedeki normal kat planından üretilmiş, döşenmiş 3B iç mekân. Üst yarı konut (D1), alt yarı ofis (D2).</p>
+  <p class="sub">Projedeki normal kat planından üretilmiş, döşenmiş 3B iç mekân. Üst yarı D1, alt yarı D2 (projede ofis; burada konut olarak döşendi).</p>
   <table>
     <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / oklar</td><td>Yürü</td></tr>
     <tr><td>Fare</td><td>Etrafa bak</td></tr>
@@ -1418,45 +1418,48 @@ const LAYOUT = [
   ['toilet', 1703.65, -1825.9, 90, {}],
   ['vanity', 1704.5, -1825.65, -90, { w: 0.8 }],
 
-  // ===================== D2 OFİS =====================
-  // --- Açık ofis (#18) — çalışma kümeleri ---
-  ['officeDesk', 1706.6, -1830.95, 180, { w: 1.6, monitor: true }], ['officeDesk', 1708.2, -1830.95, 180, { w: 1.6, monitor: true }],
-  ['officeDesk', 1706.6, -1831.75, 0, { w: 1.6, monitor: true }], ['officeDesk', 1708.2, -1831.75, 0, { w: 1.6, monitor: true }],
-  ['officeChair', 1706.6, -1830.3, 0, {}], ['officeChair', 1708.2, -1830.3, 0, {}],
-  ['officeChair', 1706.6, -1832.4, 180, {}], ['officeChair', 1708.2, -1832.4, 180, {}],
-  ['officeDesk', 1706.6, -1834.15, 180, { w: 1.6, monitor: true }], ['officeDesk', 1708.2, -1834.15, 180, { w: 1.6, monitor: true }],
-  ['officeDesk', 1706.6, -1834.95, 0, { w: 1.6, monitor: true }], ['officeDesk', 1708.2, -1834.95, 0, { w: 1.6, monitor: true }],
-  ['officeChair', 1706.6, -1833.5, 0, {}], ['officeChair', 1708.2, -1833.5, 0, {}],
-  ['officeChair', 1706.6, -1835.6, 180, {}], ['officeChair', 1708.2, -1835.6, 180, {}],
-  ['filingCabinet', 1710.9, -1830.6, -90, {}], ['filingCabinet', 1710.9, -1831.3, -90, {}],
-  ['plant', 1711.0, -1829.2, 0, { h: 1.6 }], ['plant', 1704.0, -1829.2, 0, { h: 1.4 }], ['plant', 1710.9, -1833.0, 0, { h: 1.2 }],
-  // --- Açık ofis — dinlenme köşesi ---
-  ['rug', 1706.2, -1837.0, 0, { w: 2.8, d: 2.0, colorA: '#d6cfc4', colorB: '#55606b' }],
-  ['sofa', 1706.2, -1837.85, 180, { w: 2.2, color: '#5f6b75' }],
-  ['coffeeTable', 1706.2, -1836.9, 0, {}],
-  ['armchair', 1704.6, -1836.9, 90, { color: '#c08a5b' }],
-  ['armchair', 1707.9, -1836.95, -100, { color: '#c08a5b' }],
-  ['floorLamp', 1704.5, -1838.0, 45, {}],
-  // --- Antre / karşılama ---
-  ['reception', 1701.05, -1835.9, 180, {}],
-  ['officeChair', 1701.05, -1836.75, 180, {}],
+  // ===================== D2 (konut olarak döşendi) =====================
+  // --- SALON 80.9 m² (#18) — oturma alanı (kuzey, TV duvarı) ---
+  ['rug', 1707.4, -1831.0, 0, { w: 3.6, d: 2.7, colorA: '#e4dccf', colorB: '#7d8a8f' }],
+  ['tvUnit', 1707.4, -1828.9, 0, { w: 2.4, wall: true }],
+  ['sofa', 1707.4, -1832.75, 180, { w: 2.8, corner: 'left', color: '#b7ab9a' }],
+  ['coffeeTable', 1707.4, -1831.15, 0, { marble: true, round: true }],
+  ['armchair', 1705.55, -1830.9, 90, { color: '#8f9e8a' }],
+  ['sideTable', 1705.6, -1832.2, 0, {}],
+  ['floorLamp', 1709.75, -1833.3, 0, {}],
+  ['plant', 1711.0, -1829.2, 0, { h: 1.6 }], ['plant', 1704.0, -1829.2, 0, { h: 1.4 }],
+  // --- SALON — yemek alanı (güney, pencere önü) ---
+  ['rug', 1707.4, -1836.1, 0, { w: 3.4, d: 2.5, colorA: '#d9cdb9', colorB: '#9a7e62' }],
+  ['diningTable', 1707.4, -1836.1, 0, { w: 2.2, marble: true }],
+  ['diningChair', 1706.85, -1835.35, 0, {}], ['diningChair', 1707.95, -1835.35, 0, {}],
+  ['diningChair', 1706.85, -1836.85, 180, {}], ['diningChair', 1707.95, -1836.85, 180, {}],
+  ['diningChair', 1706.0, -1836.1, 90, {}], ['diningChair', 1708.8, -1836.1, -90, {}],
+  // --- SALON — okuma köşesi (doğu cephe) ---
+  ['armchair', 1710.55, -1834.4, -90, { color: '#c08a5b' }],
+  ['sideTable', 1710.65, -1835.2, 0, {}],
+  ['plant', 1710.9, -1833.0, 0, { h: 1.2 }],
+  // --- Antre ---
+  ['rug', 1701.0, -1835.9, 0, { w: 2.4, d: 1.6, colorA: '#d2c6b4', colorB: '#5a6670' }],
+  ['dresser', 1701.6, -1833.1, 0, { w: 1.3 }],
   ['plant', 1699.3, -1835.0, 0, { h: 1.6 }], ['plant', 1702.8, -1838.0, 0, { h: 1.3 }],
-  ['bench', 1700.0, -1838.15, 180, {}],
+  ['bench', 1700.0, -1838.15, 180, { cushion: true }],
   ['rug', 1697.8, -1833.35, 90, { w: 0.9, d: 4.4, colorA: '#d2c6b4', colorB: '#5a6670' }],
 
-  // --- TOPLANTI ODASI 28.5 m² (#23) ---
-  ['meetingTable', 1692.55, -1836.15, 0, { w: 2.6, d: 1.15, seats: 8 }],
-  ['tvUnit', 1695.1, -1835.8, -90, { w: 1.5, wall: true }],
-  ['plant', 1694.9, -1834.5, 0, { h: 1.4 }], ['plant', 1689.6, -1834.5, 0, { h: 1.6 }],
-  ['filingCabinet', 1695.25, -1838.1, -90, {}],
+  // --- YATAK ODASI 28.5 m² (projede toplantı odası, #23) ---
+  ['rug', 1692.3, -1835.9, 0, { w: 2.7, d: 2.0, colorA: '#e6ddd0', colorB: '#8c7b6b' }],
+  ['bed', 1692.3, -1835.2, 0, { w: 1.8, color: '#a39486' }],
+  ['nightstand', 1691.05, -1834.35, 0, {}], ['nightstand', 1693.55, -1834.35, 0, {}],
+  ['wardrobe', 1689.45, -1835.3, 90, { w: 2.0 }],
+  ['dresser', 1694.75, -1836.7, -90, { w: 1.2 }],
+  ['armchair', 1693.7, -1837.75, 200, { color: '#d4c3a8' }],
+  ['floorLamp', 1694.6, -1838.05, 0, {}],
 
-  // --- YÖNETİCİ OFİSİ 17.3 m² (#17) ---
+  // --- ÇALIŞMA / MİSAFİR ODASI 17.3 m² (projede yönetici ofisi, #17) ---
   ['rug', 1690.9, -1830.2, 90, { w: 2.6, d: 1.9, colorA: '#c9b9a3', colorB: '#4e5a52' }],
-  ['officeDesk', 1690.95, -1830.2, -90, { w: 1.8, monitor: true }],
-  ['officeChair', 1690.2, -1830.2, 90, {}],
-  ['chair', 1691.75, -1829.75, -90, {}], ['chair', 1691.75, -1830.65, -90, {}],
+  ['officeDesk', 1690.95, -1830.2, -90, { w: 1.6, monitor: true, top: 'woodLight' }],
+  ['officeChair', 1690.2, -1830.2, 90, { color: '#6b5a4a' }],
   ['bookshelf', 1690.5, -1828.85, 0, {}],
-  ['armchair', 1689.5, -1833.1, 45, { color: '#7a5a43' }], ['sideTable', 1690.3, -1833.45, 0, {}],
+  ['bed', 1690.2, -1832.9, -90, { w: 0.9, color: '#8f9e8a' }],
 
   // --- WC erkek / kadın (#19, #20) ---
   ['toilet', 1692.87, -1829.35, 0, {}], ['vanity', 1692.45, -1831.0, 90, { w: 0.6 }],
@@ -1482,7 +1485,9 @@ const ART = [
   [1693.15, -1828.1, 180, 1.2, 0.7, 1.3],    // yatak odası 2 yatak başı
   [1700.0, -1823.25, 0, 1.2, 0.8, 1.3],     // koridor
   [1689.05, -1830.6, 90, 1.0, 0.75, 1.3],   // yönetici ofisi
-  [1703.4, -1830.0, 90, 1.6, 0.9, 1.25],   // açık ofis
+  [1703.4, -1830.0, 90, 1.6, 0.9, 1.25],   // salon TV yanı
+  [1701.6, -1832.9, 0, 1.0, 0.7, 1.3],      // antre konsol üstü
+  [1694.95, -1836.7, -90, 1.0, 0.75, 1.3],  // yatak odası şifonyer üstü
   [1695.4, -1824.7, 0, 1.0, 0.7, 1.35],     // koridor 2
 ];
 
@@ -1490,8 +1495,7 @@ const ART = [
 const CEIL = [
   ['pendant', 1706.6, -1821.3], ['pendant', 1707.2, -1821.3],
   ['pendant', 1700.85, -1820.85], ['pendant', 1701.95, -1820.85], ['pendant', 1700.15, -1819.05],
-  ['pendant', 1692.55, -1836.15],
-  ['linear', 1707.4, -1831.35], ['linear', 1707.4, -1834.55],
+    ['pendant', 1706.9, -1836.1], ['pendant', 1707.9, -1836.1],
 ];
 // Odalara göre gömme spot ızgarası (x0, y0, x1, y1, aralık)
 const DOWN = [
@@ -1559,7 +1563,7 @@ function slab(rects, y, material, faceDown = false) {
 }
 
 // ---------------- yapı ----------------
-for (const [mat, rects] of Object.entries(S.floors)) slab(rects, 0, M[mat] || M.parquet);
+for (const [mat, rects] of Object.entries(S.floors)) slab(rects, 0, (mat === 'carpetOffice' ? M.parquetDark : M[mat]) || M.parquet);  // D2 konut olarak döşendi: ofis halısı yerine parke
 const allFloor = Object.values(S.floors).flat();
 boxes(allFloor, -0.25, -0.005, M.concrete, { cast: false });               // döşeme betonu
 const ceiling = new THREE.Group(); scene.add(ceiling);
