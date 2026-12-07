@@ -1356,8 +1356,8 @@ const LAYOUT = [
   // --- SALON — yemek alanı (kuzey) ---
   ['rug', 1706.9, -1821.3, 0, { w: 3.0, d: 2.3, colorA: '#b9a890', colorB: '#efe7da' }],
   ['diningTable', 1706.9, -1821.3, 0, { w: 2.1 }],
-  ['diningChair', 1706.25, -1820.55, 180, {}], ['diningChair', 1707.55, -1820.55, 180, {}],
-  ['diningChair', 1706.25, -1822.05, 0, {}], ['diningChair', 1707.55, -1822.05, 0, {}],
+  ['diningChair', 1706.25, -1820.55, 0, {}], ['diningChair', 1707.55, -1820.55, 0, {}],
+  ['diningChair', 1706.25, -1822.05, 180, {}], ['diningChair', 1707.55, -1822.05, 180, {}],
   ['diningChair', 1705.55, -1821.3, 90, {}], ['diningChair', 1708.25, -1821.3, -90, {}],
   ['bookshelf', 1705.2, -1819.6, 90, {}],
   ['plant', 1710.9, -1819.3, 0, { h: 1.5 }],
@@ -1366,9 +1366,11 @@ const LAYOUT = [
   // --- MUTFAK 24.7 m² (#5) ---
   ['kitchenRun', 1704.43, -1820.2, -90, { w: 3.4, sink: true, hob: true, upper: true }],
   ['tallUnit', 1704.42, -1822.25, -90, {}],
-  ['island', 1701.4, -1820.6, 0, { w: 2.2, d: 1.0, stools: 3 }],
-  ['diningTable', 1700.2, -1818.95, 0, { w: 1.4 }],
-  ['diningChair', 1699.75, -1819.65, 0, {}], ['diningChair', 1700.65, -1819.65, 0, {}],
+  ['island', 1701.4, -1820.85, 0, { w: 2.2, d: 1.0, stools: 3 }],
+  ['diningTable', 1700.15, -1819.05, 0, { w: 1.4, d: 0.85, marble: true, metalLegs: true }],
+  ['diningChair', 1699.75, -1819.72, 180, { color: '#8a9a86' }], ['diningChair', 1700.55, -1819.72, 180, { color: '#8a9a86' }],
+  ['diningChair', 1701.15, -1819.05, -90, { color: '#8a9a86' }], ['diningChair', 1699.2, -1819.05, 90, { color: '#8a9a86' }],
+  ['wallShelf', 1698.97, -1821.0, 90, { w: 1.1, y: 1.55, mat: 'woodLight', seed: 7 }],
   ['plant', 1699.25, -1821.45, 0, { h: 1.0 }],
 
   // --- EBEVEYN YATAK ODASI 21.7 m² (#3) ---
@@ -1487,7 +1489,7 @@ const ART = [
 // Tavan armatürleri: [tür, x, y]
 const CEIL = [
   ['pendant', 1706.6, -1821.3], ['pendant', 1707.2, -1821.3],
-  ['pendant', 1700.9, -1820.6], ['pendant', 1701.9, -1820.6],
+  ['pendant', 1700.85, -1820.85], ['pendant', 1701.95, -1820.85], ['pendant', 1700.15, -1819.05],
   ['pendant', 1692.55, -1836.15],
   ['linear', 1707.4, -1831.35], ['linear', 1707.4, -1834.55],
 ];
@@ -1717,7 +1719,7 @@ renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
 { const pre = document.createElement('pre'); pre.id = 'chk'; pre.style.display = 'none'; pre.textContent = report.join('\n'); document.body.appendChild(pre); }
 
 // ---------------- oda etiketleri ----------------
-const labels = new THREE.Group(); labels.visible = false; scene.add(labels);
+const labels = new THREE.Group(); labels.visible = true; scene.add(labels);
 for (const [text, x, y] of S.labels) {
   const c = document.createElement('canvas'); const g = c.getContext('2d');
   const fs = 44; g.font = `600 ${fs}px system-ui, Segoe UI, sans-serif`;
@@ -1728,7 +1730,7 @@ for (const [text, x, y] of S.labels) {
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
   const name = text.split(' · ')[0];
-  sp.position.set(toX(x + name.length * 0.085), 2.3, toZ(y + 0.1)); sp.scale.set(w / c.height * 0.3, 0.3, 1);
+  sp.position.set(toX(x + name.length * 0.085), 2.78, toZ(y + 0.1)); sp.scale.set(w / c.height * 0.22, 0.22, 1);
   labels.add(sp);
 }
 
