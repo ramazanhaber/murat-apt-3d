@@ -52,6 +52,7 @@
 import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------------- modüller (ajanların yazdığı kütüphaneler) ----------------
 // ============================================================================
@@ -1368,19 +1369,19 @@ const LAYOUT = [
   ['island', 1701.4, -1820.6, 0, { w: 2.2, d: 1.0, stools: 3 }],
   ['diningTable', 1700.2, -1818.95, 0, { w: 1.4 }],
   ['diningChair', 1699.75, -1819.65, 0, {}], ['diningChair', 1700.65, -1819.65, 0, {}],
-  ['plant', 1699.15, -1822.2, 0, { h: 1.0 }],
+  ['plant', 1699.25, -1821.45, 0, { h: 1.0 }],
 
   // --- EBEVEYN YATAK ODASI 21.7 m² (#3) ---
   ['rug', 1693.6, -1820.6, 90, { w: 3.0, d: 2.2, colorA: '#e6ddd0', colorB: '#a9927a' }],
-  ['bed', 1694.05, -1820.6, -90, { w: 1.8 }],
-  ['nightstand', 1694.85, -1819.35, -90, {}], ['nightstand', 1694.85, -1821.85, -90, {}],
+  ['bed', 1693.85, -1820.6, -90, { w: 1.8 }],
+  ['nightstand', 1694.7, -1819.35, -90, {}], ['nightstand', 1694.7, -1821.7, -90, {}],
   ['wardrobe', 1691.75, -1822.88, 180, { w: 2.2 }],
   ['dresser', 1690.95, -1819.0, 180, {}],
   ['armchair', 1692.2, -1819.1, 160, { color: '#b7a28c' }],
   ['plant', 1691.3, -1821.6, 0, { h: 1.1 }],
 
   // --- ODA 14 m² (#4) — çalışma / misafir ---
-  ['bed', 1696.4, -1819.95, 90, { w: 1.2 }],
+  ['bed', 1696.9, -1819.95, 90, { w: 1.2 }],
   ['nightstand', 1695.6, -1821.35, 90, {}],
   ['officeDesk', 1698.25, -1821.4, -90, { w: 1.4, monitor: true }],
   ['officeChair', 1697.55, -1821.4, 90, {}],
@@ -1388,13 +1389,13 @@ const LAYOUT = [
   ['rug', 1697.2, -1820.4, 0, { w: 1.6, d: 1.2, colorA: '#c7d3d9', colorB: '#6f8a99' }],
 
   // --- ODA 17.7 m² (#15) — yatak odası 2 ---
-  ['bed', 1691.0, -1827.1, 180, { w: 1.6 }],
-  ['nightstand', 1689.95, -1827.85, 180, {}], ['nightstand', 1692.05, -1827.85, 180, {}],
+  ['bed', 1693.15, -1827.1, 180, { w: 1.6 }],
+  ['nightstand', 1692.0, -1827.85, 180, {}],
   ['rug', 1691.0, -1826.6, 0, { w: 2.4, d: 1.8, colorA: '#dfe5ea', colorB: '#8aa0b2' }],
-  ['wardrobe', 1694.65, -1826.9, -90, { w: 1.9 }],
-  ['officeDesk', 1689.45, -1825.8, 90, { w: 1.2, monitor: false }],
-  ['chair', 1690.05, -1825.8, -90, {}],
-  ['plant', 1693.6, -1827.9, 0, { h: 0.9 }],
+  ['wardrobe', 1694.65, -1827.15, -90, { w: 1.75 }],
+  ['officeDesk', 1689.55, -1825.9, 90, { w: 1.2, monitor: false }],
+  ['chair', 1690.15, -1825.9, -90, {}],
+  ['plant', 1689.55, -1827.75, 0, { h: 0.9 }],
 
   // --- KORİDOR (#9) ---
   ['rug', 1699.0, -1823.55, 90, { w: 1.0, d: 7.0, colorA: '#cbbba5', colorB: '#6d5a48' }],
@@ -1413,7 +1414,7 @@ const LAYOUT = [
   // --- BANYO 4.75 m² (#12) ---
   ['shower', 1704.07, -1827.2, 0, { w: 1.3, d: 0.9 }],
   ['toilet', 1703.65, -1825.9, 90, {}],
-  ['vanity', 1704.5, -1825.1, -90, { w: 0.8 }],
+  ['vanity', 1704.5, -1825.65, -90, { w: 0.8 }],
 
   // ===================== D2 OFİS =====================
   // --- Açık ofis (#18) — çalışma kümeleri ---
@@ -1432,7 +1433,7 @@ const LAYOUT = [
   ['sofa', 1706.2, -1837.85, 180, { w: 2.2, color: '#5f6b75' }],
   ['coffeeTable', 1706.2, -1836.9, 0, {}],
   ['armchair', 1704.6, -1836.9, 90, { color: '#c08a5b' }],
-  ['armchair', 1707.8, -1836.0, -120, { color: '#c08a5b' }],
+  ['armchair', 1707.9, -1836.95, -100, { color: '#c08a5b' }],
   ['floorLamp', 1704.5, -1838.0, 45, {}],
   // --- Antre / karşılama ---
   ['reception', 1701.05, -1835.9, 180, {}],
@@ -1442,8 +1443,8 @@ const LAYOUT = [
   ['rug', 1697.8, -1833.35, 90, { w: 0.9, d: 4.4, colorA: '#d2c6b4', colorB: '#5a6670' }],
 
   // --- TOPLANTI ODASI 28.5 m² (#23) ---
-  ['meetingTable', 1692.6, -1836.15, 0, { w: 3.2, d: 1.2, seats: 10 }],
-  ['tvUnit', 1695.45, -1836.15, -90, { w: 1.8, wall: true }],
+  ['meetingTable', 1692.55, -1836.15, 0, { w: 2.6, d: 1.15, seats: 8 }],
+  ['tvUnit', 1695.1, -1835.8, -90, { w: 1.5, wall: true }],
   ['plant', 1694.9, -1834.5, 0, { h: 1.4 }], ['plant', 1689.6, -1834.5, 0, { h: 1.6 }],
   ['filingCabinet', 1695.25, -1838.1, -90, {}],
 
@@ -1454,33 +1455,32 @@ const LAYOUT = [
   ['chair', 1691.75, -1829.75, -90, {}], ['chair', 1691.75, -1830.65, -90, {}],
   ['bookshelf', 1690.5, -1828.85, 0, {}],
   ['armchair', 1689.5, -1833.1, 45, { color: '#7a5a43' }], ['sideTable', 1690.3, -1833.45, 0, {}],
-  ['plant', 1691.7, -1828.95, 0, { h: 1.5 }],
 
   // --- WC erkek / kadın (#19, #20) ---
   ['toilet', 1692.87, -1829.35, 0, {}], ['vanity', 1692.45, -1831.0, 90, { w: 0.6 }],
   ['toilet', 1694.32, -1829.35, 0, {}], ['vanity', 1693.9, -1831.0, 90, { w: 0.6 }],
 
   // --- OFİS MUTFAĞI 13.2 m² (#24) ---
-  ['kitchenRun', 1696.03, -1836.7, 90, { w: 3.0, sink: true, hob: true, upper: true }],
-  ['tallUnit', 1696.05, -1834.75, 90, {}],
+  ['kitchenRun', 1696.03, -1836.85, 90, { w: 2.7, sink: true, hob: true, upper: true }],
+  ['tallUnit', 1696.05, -1835.1, 90, {}],
   ['diningTable', 1697.85, -1837.35, 90, { w: 1.4 }],
   ['diningChair', 1697.3, -1836.95, 90, {}],
   ['diningChair', 1697.3, -1837.75, 90, {}], ['diningChair', 1698.4, -1836.95, -90, {}], ['diningChair', 1698.4, -1837.75, -90, {}],
 
   // --- Çekirdek / asansör holü (#13) ---
   ['bench', 1700.2, -1826.8, 90, {}],
-  ['plant', 1702.6, -1825.0, 0, { h: 1.2 }], ['plant', 1698.3, -1832.0, 0, { h: 1.2 }],
+  ['plant', 1698.3, -1832.0, 0, { h: 1.2 }],
 ];
 
 // Duvar tabloları: [x, y, rot, genişlik, yükseklik, alt kot]  (rot: tablonun baktığı yön, yukarıdaki gibi)
 const ART = [
   [1705.0, -1821.3, 90, 1.4, 0.95, 1.25],   // salon yemek, batı duvarı
   [1709.55, -1828.05, 180, 1.6, 0.9, 1.25], // salon kanepe arkası güney duvarı
-  [1695.05, -1820.6, -90, 1.6, 0.8, 1.35],  // ebeveyn yatak başı
-  [1691.0, -1828.1, 180, 1.2, 0.7, 1.3],    // yatak odası 2 yatak başı
+  [1695.05, -1820.9, -90, 1.2, 0.8, 1.35],  // ebeveyn yatak başı
+  [1693.15, -1828.1, 180, 1.2, 0.7, 1.3],    // yatak odası 2 yatak başı
   [1700.0, -1823.25, 0, 1.2, 0.8, 1.3],     // koridor
   [1689.05, -1830.6, 90, 1.0, 0.75, 1.3],   // yönetici ofisi
-  [1704.6, -1830.3, -90, 1.8, 1.0, 1.25],   // açık ofis
+  [1703.4, -1830.0, 90, 1.6, 0.9, 1.25],   // açık ofis
   [1695.4, -1824.7, 0, 1.0, 0.7, 1.35],     // koridor 2
 ];
 
@@ -1488,7 +1488,7 @@ const ART = [
 const CEIL = [
   ['pendant', 1706.6, -1821.3], ['pendant', 1707.2, -1821.3],
   ['pendant', 1700.9, -1820.6], ['pendant', 1701.9, -1820.6],
-  ['pendant', 1692.6, -1836.15],
+  ['pendant', 1692.55, -1836.15],
   ['linear', 1707.4, -1831.35], ['linear', 1707.4, -1834.55],
 ];
 // Odalara göre gömme spot ızgarası (x0, y0, x1, y1, aralık)
@@ -1564,9 +1564,10 @@ const ceiling = new THREE.Group(); scene.add(ceiling);
 ceiling.add(slab(allFloor, H, M.ceiling, true));
 const ceilTop = boxes(allFloor, H + 0.001, H + 0.25, M.concrete, { cast: true }); ceiling.add(ceilTop);
 
-boxes(S.inner, 0, H, M.wallWarm);
-for (const [hex, rects] of Object.entries(S.veneer)) boxes(rects, 0.0, H - 0.001, M.wallAccent(hex), { cast: false, pad: 0.004 });
-boxes(S.wetTiles, 0.0, 2.4, M.wallTile, { cast: false, pad: 0.004 });
+const wallMeshes = [];
+wallMeshes.push(boxes(S.inner, 0, H, M.wallWarm));
+for (const [hex, rects] of Object.entries(S.veneer)) wallMeshes.push(boxes(rects, 0.0, H - 0.001, M.wallAccent(hex), { cast: false, pad: 0.004 }));
+wallMeshes.push(boxes(S.wetTiles, 0.0, 2.4, M.wallTile, { cast: false, pad: 0.004 }));
 boxes(S.skirt, 0.0, 0.09, M.skirting, { cast: false, pad: 0.004 });
 boxes(S.doorTop, 2.15, H, M.wallWarm);
 
@@ -1605,17 +1606,57 @@ boxes(S.ext, 2.76, 2.82, M.frame, { inset: 0.12 });      // üst kayıt
 // ---------------- eşyalar ----------------
 const furniture = new THREE.Group(); scene.add(furniture);
 const footprints = [];
+const report = [];
+// Kapı önü bölgeleri: kapı boşluğu (lento) dikine 0.8 m genişletilir, eşya bu bölgeye taşmaz
+const doorZones = S.doorTop.map(([x0, y0, x1, y1]) => {
+  const thinX = (x1 - x0) < (y1 - y0), e = 0.8, s2 = 0.08;
+  return thinX ? [x0 - e, y0 - s2, x1 + e, y1 + s2] : [x0 - s2, y0 - e, x1 + s2, y1 + e];
+});
+const SMALL = new Set(['plant', 'floorLamp', 'sideTable', 'stool', 'bench', 'filingCabinet', 'chair']);
+const _bx = new THREE.Box3();
+const worldRect = (g) => { g.updateMatrixWorld(true); _bx.setFromObject(g); return [_bx.min.x + CX, -_bx.max.z + CY, _bx.max.x + CX, -_bx.min.z + CY, _bx.max.y]; };
+const hit = (a, b, m = 0) => a[0] < b[2] - m && a[2] > b[0] + m && a[1] < b[3] - m && a[3] > b[1] + m;
 for (const [name, x, y, rot, opts] of LAYOUT) {
   const fn = FURN[name]; if (!fn) { console.warn('yok:', name); continue; }
   let g; try { g = fn(M, opts || {}); } catch (e) { console.warn(name, e); continue; }
   g.position.set(toX(x), 0, toZ(y)); g.rotation.y = rot * DEG;
+  if (name !== 'rug') {
+    const r = worldRect(g);
+    const dz = doorZones.find((z) => hit(r, z, 0.02));
+    if (dz) {
+      if (SMALL.has(name)) { report.push('kapı önü, kaldırıldı: ' + name + ' ' + x + ',' + y); continue; }
+      report.push('kapı önü (büyük): ' + name + ' ' + x + ',' + y);
+    }
+    if (S.inner.some((w) => hit(r, w, 0.06))) report.push('duvara giriyor: ' + name + ' ' + x + ',' + y);
+  }
   furniture.add(g);
-  if (name !== 'rug') footprints.push(g);
+  if (name !== 'rug') { footprints.push(g); }
 }
-for (const [x, y, rot, w, h, z0] of ART) {
-  if (!FURN.artFrame) break;
-  const g = FURN.artFrame(M, { w, h, seed: Math.round(x * 7 + y * 3) });
-  g.position.set(toX(x), z0 + h / 2, toZ(y)); g.rotation.y = rot * DEG; furniture.add(g);
+// Tablolar: arkası en yakın duvar yüzüne ışınla oturtulur (boşluk/gömülme yok)
+{
+  const ray = new THREE.Raycaster(); ray.far = 1.6;
+  const walls = wallMeshes.filter(Boolean);
+  for (const [x, y, rot, w, h, z0] of ART) {
+    if (!FURN.artFrame) break;
+    const o = new THREE.Vector3(toX(x), z0 + h / 2, toZ(y));
+    const back = new THREE.Vector3(-Math.sin(rot * DEG), 0, -Math.cos(rot * DEG));
+    let best = null;
+    for (let k = 0; k < 4; k++) {
+      const d = back.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), k * Math.PI / 2);
+      ray.set(o.clone().addScaledVector(d, -0.5), d);       // biraz önden başla: duvara gömülü noktayı da yakala
+      const hits = ray.intersectObjects(walls, false).filter((q) => q.face && Math.abs(q.face.normal.y) < 0.5);
+      if (!hits.length) continue;
+      const q = hits[0]; const score = q.distance - 0.5 + (k === 0 ? -0.6 : 0);  // tercih: verilen yön
+      if (!best || score < best.score) best = { q, score };
+    }
+    const g = FURN.artFrame(M, { w, h, seed: Math.round(x * 7 + y * 3) });
+    if (best) {
+      const n = best.q.face.normal.clone(); n.y = 0; n.normalize();
+      g.position.copy(best.q.point).addScaledVector(n, 0.004); g.position.y = z0 + h / 2;
+      g.rotation.y = Math.atan2(n.x, n.z);
+    } else { g.position.copy(o); g.rotation.y = rot * DEG; report.push('tablo duvar bulamadı: ' + x + ',' + y); }
+    furniture.add(g);
+  }
 }
 // Tavan armatürleri
 const fixtures = new THREE.Group(); ceiling.add(fixtures);
@@ -1636,6 +1677,44 @@ for (const [x, y, p] of LAMPS) {
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 240, uv.getY(i) * 240);
   const ground = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x8f968a, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -12; ground.receiveShadow = true; scene.add(ground);
 }
+
+
+// ---------------- hız: statik eşya ve armatürleri malzemeye göre birleştir ----------------
+function bake(root, parent) {
+  root.updateMatrixWorld(true);
+  const parentInv = new THREE.Matrix4().copy(parent.matrixWorld).invert();
+  const groups = new Map(), extras = [];
+  root.traverse((o) => {
+    if (o.isLight) { extras.push(o); return; }
+    if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) { if (o.isMesh) extras.push(o); return; }
+    let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+    g.morphAttributes = {};
+    g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(parentInv, o.matrixWorld));
+    const key = o.material.uuid;
+    if (!groups.has(key)) groups.set(key, { mat: o.material, list: [], cast: false });
+    const e = groups.get(key); e.list.push(g); e.cast ||= o.castShadow !== false;
+  });
+  for (const o of extras) { const w = o.matrixWorld.clone(); parent.add(o); o.matrix.multiplyMatrices(parentInv, w); o.matrix.decompose(o.position, o.quaternion, o.scale); }
+  root.parent && root.parent.remove(root);
+  let n = 0;
+  for (const { mat, list, cast } of groups.values()) {
+    const geo = mergeGeometries(list, false); if (!geo) continue;
+    const m = new THREE.Mesh(geo, mat); m.castShadow = cast && !mat.transparent; m.receiveShadow = true; parent.add(m); n++;
+  }
+  return n;
+}
+{
+  const merged = new THREE.Group(); scene.add(merged);
+  const fixMerged = new THREE.Group(); ceiling.add(fixMerged);
+  const a = bake(furniture, merged), b = bake(fixtures, fixMerged);
+  report.push('çizim grubu: eşya ' + a + ', armatür ' + b);
+}
+// Sahne statik: gölge haritası yalnızca değişince hesaplanır
+renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
+{ const pre = document.createElement('pre'); pre.id = 'chk'; pre.style.display = 'none'; pre.textContent = report.join('\n'); document.body.appendChild(pre); }
 
 // ---------------- oda etiketleri ----------------
 const labels = new THREE.Group(); labels.visible = false; scene.add(labels);
@@ -1722,7 +1801,7 @@ fps.addEventListener('unlock', () => { if (!bird) startEl.style.display = 'grid'
 const keys = {};
 let night = false;
 function setNight(v) {
-  night = v; env.setNight ? env.setNight(v) : null;
+  night = v; env.setNight ? env.setNight(v) : null; renderer.shadowMap.needsUpdate = true;
   for (const l of lamps) l.intensity = l.userData.base * (v ? 2.2 : 1);
   renderer.toneMappingExposure = v ? 0.95 : (env.exposure || 1.05);
 }
